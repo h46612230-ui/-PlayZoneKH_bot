@@ -8,56 +8,51 @@ logging.basicConfig(
 )
 
 TOKEN = os.getenv("BOT_TOKEN")
-SUPPORT_URL = "https://t.me/your_support_username"
-CHANNEL_URL = "https://t.me/your_public_channel"
 
 
 def get_main_menu():
     keyboard = [
-        [InlineKeyboardButton("💬 ជំនួយអតិថិជន 24h", url=SUPPORT_URL)],
-        [InlineKeyboardButton("📢 ព័ត៌មានផ្លូវការ SB24", url=CHANNEL_URL)],
-        [InlineKeyboardButton("ℹ️ អំពីសេវាកម្ម", callback_data="about_service")],
+        [InlineKeyboardButton("ℹ️ អំពីសេវាកម្ម SB24", callback_data="about")],
+        [InlineKeyboardButton("🕒 ម៉ោងធ្វើការ និងជំនួយ", callback_data="support")],
     ]
     return InlineKeyboardMarkup(keyboard)
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    welcome_text = (
+    text = (
         "🏆 **សូមស្វាគមន៍មកកាន់ SB24**\n\n"
         "សេវាកម្មផ្តល់ព័ត៌មាន និងជំនួយអតិថិជន 24 ម៉ោង "
         "ប្រកបដោយទំនុកចិត្ត និងសុវត្ថិភាព 100% ✅\n\n"
-        "សូមជ្រើសរើសម៉ឺនុយខាងក្រោមដើម្បីទទួលបានជំនួយ៖"
+        "សូមជ្រើសរើសម៉ឺនុយខាងក្រោម៖"
     )
-    await update.message.reply_text(
-        welcome_text, reply_markup=get_main_menu(), parse_mode="Markdown"
-    )
+    await update.message.reply_text(text, reply_markup=get_main_menu(), parse_mode="Markdown")
 
 
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    help_text = (
-        "ℹ️ **មជ្ឈមណ្ឌលជំនួយ SB24**\n\n"
-        "• ក្រុមការងារប្រចាំការ 24 ម៉ោងលើ 24 ម៉ោង\n"
-        "• រក្សាការសម្ងាត់ និងសុវត្ថិភាពជូនអតិថិជន 100%\n"
-        "• ចុចប៊ូតុងខាងក្រោមដើម្បីសន្ទនាផ្ទាល់ជាមួយភ្នាក់ងារ។"
+    text = (
+        "ℹ️ **ជំនួយ SB24**\n\n"
+        "ក្រុមការងារប្រចាំការ 24 ម៉ោងលើ 24 ម៉ោង ដើម្បីផ្តល់ព័ត៌មាន "
+        "និងជំនួយទូទៅជូនសមាជិកដោយសុវត្ថិភាព។"
     )
-    await update.message.reply_text(
-        help_text, reply_markup=get_main_menu(), parse_mode="Markdown"
-    )
+    await update.message.reply_text(text, reply_markup=get_main_menu(), parse_mode="Markdown")
 
 
 async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
     await query.answer()
 
-    if query.data == "about_service":
+    if query.data == "about":
         text = (
-            "📌 **អំពីសេវាកម្ម SB24**\n\n"
-            "យើងផ្តល់សេវាឆ្លើយតបសំណួរ ផ្តល់ព័ត៌មានទូទៅ និងគាំទ្រសមាជិក "
-            "គ្រប់ពេលវេលា 24h ដោយភាពរហ័ស និងទំនុកចិត្ត។"
+            "📌 **អំពី SB24**\n\n"
+            "សេវាកម្មគាំទ្រ និងផ្តល់ព័ត៌មាន 24h រហ័ស និងសុវត្ថិភាព 100% ✅"
         )
-        await query.edit_message_text(
-            text=text, reply_markup=get_main_menu(), parse_mode="Markdown"
+        await query.edit_message_text(text=text, reply_markup=get_main_menu(), parse_mode="Markdown")
+    elif query.data == "support":
+        text = (
+            "🕒 **សេវាកម្ម 24 ម៉ោង**\n\n"
+            "បើកដំណើរការជារៀងរាល់ថ្ងៃ 24/7 ជាមួយការរក្សាភាពឯកជនជូនអ្នកប្រើប្រាស់។"
         )
+        await query.edit_message_text(text=text, reply_markup=get_main_menu(), parse_mode="Markdown")
 
 
 def main():
